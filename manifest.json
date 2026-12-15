@@ -1,0 +1,16 @@
+{
+  "apiVersion": 2,
+  "id": "template.hello",
+  "name": "Hello",
+  "version": "0.1.0",
+  "author": "Your name",
+  "description": "A starter Backtick plugin. Replace this copy before you publish.",
+  "license": "MIT",
+  "repository": "https://github.com/DDDASHXD/backtick-plugin-template",
+  "view": "Open hello",
+  "presentation": {
+    "title": "Hello",
+    "scope": "workspace",
+    "icon": "plugin"
+  }
+}
