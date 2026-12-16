@@ -1,15 +1,13 @@
-# Backtick plugin template
+# Backtick extension template
 
-Starter for an API 2 plugin. The host never clones this repository or runs its build. It installs a `plugin.zip` that you build locally and attach to a GitHub release.
+Edit manifest.json and src/main.tsx. Choose your own ID, version, repository, author and license. See the [API 3 guide](docs/README.md).
 
-```sh
-npm install
-npm run typecheck
-npm run build
-```
+Requires [Backtick API 3](https://github.com/DDDASHXD/Backtick/tree/codex/extension-architecture) and SDK 1. Older hosts cannot load this release.
 
-`npm run build` writes `plugin.zip`. Upload that archive in Admin settings, then enable it and approve it for a workspace. Open **Hello** from the command palette.
+**Install at your own risk.** Extensions have unrestricted browser and server access. An instance administrator must review the release, install plugin.zip and enable it under Admin settings → Plugin store.
 
-Change `id`, `name`, `author`, and `repository` in `manifest.json` before you publish. The id cannot change later without becoming a different plugin.
+In Settings → Plugins, enable the personal switch. Open the view under Library.
 
-Guides for views, settings, the editor, storage, files, network, jobs, themes, packaging, and install are in [docs](docs/README.md).
+## Build
+
+Run `npm install` and `npm run build` to produce `plugin.zip`. See the [SDK guide](https://github.com/DDDASHXD/backtick-plugin-sdk) for lifecycle and recovery details.

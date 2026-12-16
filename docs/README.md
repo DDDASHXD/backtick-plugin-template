@@ -1,20 +1,52 @@
-# Plugin guides
+# Backtick extensions · API 3
 
-These notes describe API 2, the contract checked by `@backticknotes/plugin-sdk@0.2.0` and the Backtick host. The starter in this repository is only a workspace view. Add permissions and files as each guide describes.
+Use the [extension architecture branch](https://github.com/DDDASHXD/Backtick/tree/codex/extension-architecture) with [SDK 1](https://www.npmjs.com/package/@backticknotes/plugin-sdk). Earlier hosts and packages are incompatible. Remove old packages before upgrading and back up your database, upload and plugin volumes, credentials and session secret.
 
-| Guide | What it covers |
-| --- | --- |
-| [Getting started](getting-started.md) | Create a project, build `plugin.zip`, and open it |
-| [Manifest](manifest.md) | Every field, the permission rules, and versioning |
-| [Views](views.md) | The sandboxed frame, React UI, and where a view appears |
-| [Settings](settings.md) | Personal, workspace, and instance fields, plus a custom settings screen |
-| [Editor and notes](editor-and-notes.md) | Reading and editing the open note, and listing note titles |
-| [Storage](storage.md) | Collections, queries, and who can change a row |
-| [Files](files.md) | Workspace attachments |
-| [Network and jobs](network-and-jobs.md) | Approved HTTP actions and background code |
-| [Themes, commands, and syntax](themes-commands-syntax.md) | Palettes, inserted text, and line colors |
-| [Packaging and publishing](packaging-and-publishing.md) | The archive, GitHub releases, and the community catalog |
-| [Install and run](install-and-run.md) | Review, enable, workspace approval, updates, and recovery |
-| [Limits](limits.md) | Sizes, timeouts, and sandbox rules |
+**Install at your own risk.** Every extension can execute code in the browser and server process, read secrets, alter other workspaces and destroy data. Activation scopes control behavior. They offer no security isolation. Review code and the actual release archive on every update.
 
-The SDK source and packer live at [backtick-plugin-sdk](https://github.com/DDDASHXD/backtick-plugin-sdk). Working plugins live under `backtick-plugin-*` on the same GitHub account.
+## Install and activate
+
+1. An instance administrator opens Admin settings → Plugin store. Choose a ZIP, GitHub repository or HTTPS release. To use the [catalog](https://github.com/DDDASHXD/backtick-plugin-registry), connect it in store settings. The catalog pins a manifest and SHA-256 per release. Anyone controlling the catalog can change those pins.
+2. Check the source, version and digest. Acknowledge unrestricted access, install and enable. The server entry runs with the host's privileges when enabled, even before anyone opens a view.
+3. In Settings → Plugins, users activate personal features and owners activate workspace features. Instance features follow the administrator's enable switch. Choose replacements explicitly. Personal choices take precedence over workspace choices, then instance choices. A disabled implementation falls back to the next available choice or the built-in feature.
+4. Restart for authentication, collaboration or packages that declare `restart`. Check pending changes before restarting. Back up Markdown and let writes finish first. Custom providers must persist Markdown before shutdown. Switching resets provider state such as Yjs history.
+
+Use `PLUGIN_OFFLINE=true` to disconnect catalog access. This cannot restrict an extension's own network code. Keep `PLUGIN_DIR` durable and shared by the web and collaboration processes.
+
+## Author an extension
+
+Run `npm install -D @backticknotes/plugin-sdk@1 typescript @types/react @types/react-dom` and `npm install react react-dom`. Copy the SDK example into an empty project or start with the [template](https://github.com/DDDASHXD/backtick-plugin-template). Run `npx backtick-plugin` to produce `plugin.zip`. ZIP and expanded contents each have a 2 MiB limit. Upload the ZIP to a GitHub release tagged `v<version>`. Never republish different bytes at the same version.
+
+A manifest uses `apiVersion: 3`, a namespaced ID, name, three-part version, description, author and license. Set `scopes` to an array of personal, workspace or instance. Use the SDK manifest export for the full schema. The packer bundles TypeScript and TSX entry points. Never include secrets in client bundles.
+
+### Replace a component
+
+Declare `"client": true` and `"replaces": ["mobile-navigation"]`. In `src/client.tsx` export a default function.
+
+```tsx
+import type { Client } from "@backticknotes/plugin-sdk"
+
+export default function activate(api: Client) {
+  api.register("mobile-navigation", ({ toggle }) =>
+    <button onClick={toggle}>Open navigation</button>, true)
+  api.command("Go home", () => location.assign("/"))
+}
+```
+
+Use the third argument to replace. Omit it to append. The host supplies React, current workspace, slug, notes, noteId and original children. Built-in slots include shell, sidebar, editor and mobile-navigation. Use `api.context()` for fresh context, `api.getEditorBridge(id)` for the live editor and `api.intercept("navigate", handler)` to transform navigation from shell actions. Register cleanup through `api.onUnload`, return a disposer or use `api.signal`. See [Floating Navigation](https://github.com/DDDASHXD/backtick-plugin-floating-navigation).
+
+### Add a view or server endpoint
+
+Set `view` to a label and `presentation.scope` to workspace or note. Use `mount` from the SDK in `src/main.tsx`. Views render in a shadow root in the host document. The SDK supplies `app.notes()`, editor reads and edits, collections, settings, files and declared HTTP actions. Custom settings use `src/settings.tsx`. A scheduled job uses a function expression in `background.js` and runs in Node.
+
+Set `server` to true and export a default function in `src/server.ts`. Use `api.db` for MongoDB, `api.route(handler)` for authenticated requests at `/api/extensions/<id>`, and `api.intercept` for workspace events such as note.updated. The handler receives a Request and the signed-in user. Validate membership before accessing workspace data. Call it with `app.server(payload)` or `api.server(payload)`. See [Command Center](https://github.com/DDDASHXD/backtick-plugin-command-center).
+
+### Replace a shared service
+
+Declare instance scope, server and restart, and name the service in replaces. Use `api.provide("authentication", ({token, cookies, resolveUser}) => resolveUser(token))` to customize request identity. Recovery uses built-in session validation. For collaboration, enable the client too. Register a server factory with `api.provide("collaboration", ({notes, createCollabServer}) => createCollabServer())`. Implement listen and destroy, including flushing writes on destroy. Use `api.role` to distinguish web and collaboration processes. Export a named `collaboration` binding from the client entry. It receives source and rich CodeMirror views, noteId, auth, signal and onUnload. Respect auth.canWrite, persist Markdown, stop old sessions on disconnect and release listeners on unload.
+
+## Recovery
+
+Open `/api/extension-recovery` with a built-in administrator session to disable or roll back an extension independently of the shell. Restart after recovery. If startup fails repeatedly, the host disables extensions. Set `BACKTICK_SAFE_MODE=true` and recreate the containers to bypass extension loading manually. Remove the failing package or roll it back before clearing safe mode. Rollback restores code only. Restore backups for data loss. Native code can defeat recovery, crash the process or block cleanup.
+
+Run `npm run test:workspace`, `npm run typecheck` and `npm run build`. Use isolated disposable MongoDB databases for integration tests. The native integration suite drops its test database.
