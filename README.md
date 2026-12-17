@@ -1,13 +1,31 @@
-# Backtick extension template
+# Backtick extension starter
 
-Edit manifest.json and src/main.tsx. Choose your own ID, version, repository, author and license. See the [API 3 guide](docs/README.md).
+Build a native extension for [Backtick](https://github.com/DDDASHXD/Backtick). This starter targets **Backtick 0.0.2+, API 3 and SDK 1.1.0**. Its three entries can run independently.
 
-Requires [Backtick API 3](https://github.com/DDDASHXD/Backtick/tree/codex/extension-architecture) and SDK 1. Older hosts cannot load this release.
+| Entry | Where it runs | What you can try |
+| --- | --- | --- |
+| [View](src/main.tsx) | A React root in a shadow DOM | Open **Hello** from the workspace. Check the connection to the server. |
+| [Client](src/client.ts) | The signed-in app shell | Run **Show workspace summary** in the command palette. The command reads current state each time. |
+| [Server](src/server.ts) | Backtick’s Node process | The authenticated GET handler returns the installed version. It writes no data. |
 
-**Install at your own risk.** Extensions have unrestricted browser and server access. An instance administrator must review the release, install plugin.zip and enable it under Admin settings → Plugin store.
+## Build your first ZIP
 
-In Settings → Plugins, enable the personal switch. Open the view under Library.
+Use this repository as a template. Install Node 22 and npm, then run these commands from your copy.
 
-## Build
+```sh
+npm ci
+npm test
+```
 
-Run `npm install` and `npm run build` to produce `plugin.zip`. See the [SDK guide](https://github.com/DDDASHXD/backtick-plugin-sdk) for lifecycle and recovery details.
+The test script typechecks, builds and exercises the packaged entries. Upload **plugin.zip** in **Admin settings → Plugin store**, review it and enable it on a disposable instance. Activate **Hello** under **Settings → Plugins**. The view should show the same version as [manifest.json](manifest.json).
+
+**Only install trusted archives.** Native client code runs in your session. Server code runs with Backtick’s privileges as soon as the administrator enables it. Personal activation controls when the UI appears. It does not isolate code.
+
+## Make it yours
+
+Change the manifest ID, name, author, license and repository before distribution. Keep the ID stable after release. Remove entries you don’t use along with their manifest switches and corresponding tests. No separate frontend server is required.
+
+- [Choose an entry and learn the lifecycle](docs/README.md)
+- [Extend or replace the interface](docs/client.md)
+- [Use native services and handle HTTP](docs/server.md)
+- [Test, publish and recover](docs/packaging-and-publishing.md)
