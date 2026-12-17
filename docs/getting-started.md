@@ -1,6 +1,6 @@
 # Build and change the starter
 
-Create a repository from this template and clone your copy. From its root, run `npm ci` and `npm test` with Node 22. The lockfile pins the SDK 1.2.0 tarball from the project’s GitHub release and verifies its integrity. No Backtick checkout is needed to compile.
+Create a repository from this template and clone your copy. From its root, run `npm ci` and `npm test` with Node 22. The lockfile pins the SDK 1.3.0 tarball from the project’s GitHub release and verifies its integrity. No Backtick checkout is needed to compile.
 
 ## Trace one interaction
 

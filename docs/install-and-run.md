@@ -1,6 +1,6 @@
 # Install, activate and recover
 
-Use Backtick 0.0.3 or newer for this starter. Test on a separate instance with disposable data.
+Use Backtick 0.0.6 or newer for this starter. Test on a separate instance with disposable data.
 
 1. As an instance administrator, open **Admin settings → Plugin store**. Upload plugin.zip, supply a public HTTPS ZIP or use a GitHub repository with a release asset.
 2. Check identity, source, digest, version and public mounts. Review the actual code. Acknowledge trust, install and enable. The server entry can run immediately.

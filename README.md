@@ -1,6 +1,6 @@
 # Backtick extension starter
 
-Build a native extension for [Backtick](https://github.com/DDDASHXD/Backtick). This starter targets **Backtick 0.0.3+, API 3 and SDK 1.2.0**. Its three entries can run independently.
+Build a native extension for [Backtick](https://github.com/DDDASHXD/Backtick). This starter targets **Backtick 0.0.6+, API 3 and SDK 1.3.0**. Its three entries can run independently.
 
 | Entry | Where it runs | What you can try |
 | --- | --- | --- |

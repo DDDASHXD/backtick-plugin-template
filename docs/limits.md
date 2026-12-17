@@ -1,6 +1,6 @@
 # Limits and trust
 
-Backtick 0.0.3 runs trusted code. A client can access the page and act with the user’s session. A server entry can access environment variables, storage, network and other workspaces. Review dependencies, generated bundles, public routes and the exact ZIP hash. Use a disposable instance for evaluation.
+Backtick 0.0.6 runs trusted code. A client can access the page and act with the user’s session. A server entry can access environment variables, storage, network and other workspaces. Review dependencies, generated bundles, public routes and the exact ZIP hash. Use a disposable instance for evaluation.
 
 ## Which limits apply?
 

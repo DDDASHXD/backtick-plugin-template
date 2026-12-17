@@ -2,6 +2,8 @@
 
 Set `view` to a command label and choose `presentation.scope` explicitly. A workspace view appears under Library at `/w/<slug>/plugins/<id>`. A note view opens against a saved document. Keep [editor integration](editor-and-notes.md) separate from rendering.
 
+Views render in a shadow root. Use the bundled `@backticknotes/plugin-sdk/ui` controls and import their CSS here. For controls that track the app’s implementation, render a [native client component](host-ui.md).
+
 ## Mount a view
 
 ```tsx

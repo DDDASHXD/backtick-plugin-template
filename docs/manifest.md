@@ -1,6 +1,6 @@
 # Manifest reference
 
-The CLI parses [manifest.json](../manifest.json) with the same [strict schema](https://github.com/DDDASHXD/backtick-plugin-sdk/blob/v1.2.0/manifest.ts) as the host. Unknown fields fail validation. To check a generated manifest, import `manifest` from `@backticknotes/plugin-sdk/manifest` and call `manifest.parse(value)`.
+The CLI parses [manifest.json](../manifest.json) with the same [strict schema](https://github.com/DDDASHXD/backtick-plugin-sdk/blob/v1.3.0/manifest.ts) as the host. Unknown fields fail validation. To check a generated manifest, import `manifest` from `@backticknotes/plugin-sdk/manifest` and call `manifest.parse(value)`.
 
 ## Minimum native client
 

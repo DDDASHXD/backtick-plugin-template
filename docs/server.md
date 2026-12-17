@@ -28,11 +28,11 @@ Handlers receive a third argument named `core`. The modules run in the current r
 
 | Module | Use |
 | --- | --- |
-| [store](https://github.com/DDDASHXD/Backtick/blob/v0.0.3/lib/server/store.ts) | Application writes, revisions and validation |
-| [queries](https://github.com/DDDASHXD/Backtick/blob/v0.0.3/lib/server/queries.ts) | Shell, membership and document reads |
-| [permissions](https://github.com/DDDASHXD/Backtick/blob/v0.0.3/lib/permissions.ts) | Access decisions for the supplied identities and records |
-| [session](https://github.com/DDDASHXD/Backtick/blob/v0.0.3/lib/server/session.ts) and [auth](https://github.com/DDDASHXD/Backtick/blob/v0.0.3/lib/server/request-user.ts) | Session and request identity |
-| [database](https://github.com/DDDASHXD/Backtick/blob/v0.0.3/lib/db.ts) and ObjectId | Collection access and identifier conversion |
+| [store](https://github.com/DDDASHXD/Backtick/blob/v0.0.6/lib/server/store.ts) | Application writes, revisions and validation |
+| [queries](https://github.com/DDDASHXD/Backtick/blob/v0.0.6/lib/server/queries.ts) | Shell, membership and document reads |
+| [permissions](https://github.com/DDDASHXD/Backtick/blob/v0.0.6/lib/permissions.ts) | Access decisions for the supplied identities and records |
+| [session](https://github.com/DDDASHXD/Backtick/blob/v0.0.6/lib/server/session.ts) and [auth](https://github.com/DDDASHXD/Backtick/blob/v0.0.6/lib/server/request-user.ts) | Session and request identity |
+| [database](https://github.com/DDDASHXD/Backtick/blob/v0.0.6/lib/db.ts) and ObjectId | Collection access and identifier conversion |
 
 The SDK preserves portable parameter types. Some internal signatures use any. Check the actual result shape and handle rejected operations. Raw writes bypass application invariants. Data access is your responsibility.
 
