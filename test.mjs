@@ -60,3 +60,32 @@ test("endpoint reports the installed version and rejects writes", async () => {
   assert.deepEqual(await response.json(), { version: config.version })
   assert.equal((await handle(new Request(url, { method: "POST" }))).status, 405)
 })
+
+test("document example supplies a validated payload, search, public output and export", async () => {
+  const bundle = unzipSync(readFileSync("examples/document/plugin.zip"))
+  const metadata = manifest.parse(
+    JSON.parse(strFromU8(bundle["manifest.json"])),
+  )
+  const mod = { exports: {} }
+  Function(
+    "module",
+    "exports",
+    strFromU8(bundle["server.js"]),
+  )(mod, mod.exports)
+  let provider
+  mod.exports.default({
+    document(name, hooks) {
+      assert.equal(name, metadata.documents[0].id)
+      provider = hooks
+    },
+  })
+  const initial = provider.create({})
+  assert.deepEqual(initial, { value: "" })
+  assert.throws(() => provider.patch({ data: { value: 42 } }))
+  const data = provider.patch({ data: { value: "Stored" } })
+  const note = { documentData: data }
+  assert.equal(provider.search({ data }), "Stored")
+  assert.equal(provider.renderPublic({ note }), "Stored")
+  assert.deepEqual(await provider.export({ note }).json(), data)
+  assert.ok(bundle["client.js"].length)
+})

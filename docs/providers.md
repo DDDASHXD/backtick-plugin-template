@@ -24,4 +24,4 @@ The factory also receives the notes collection accessor. Return a service with a
 
 In the client entry export a named `collaboration` function. It receives source and rich CodeMirror views, noteId, auth, signal and onUnload. Enforce write access, authenticate peers and remove listeners on disconnect. The default client activation function has a separate lifetime.
 
-Review the [server startup](https://github.com/DDDASHXD/Backtick/blob/v0.0.2/server/collab-listen.ts) and [client binding](https://github.com/DDDASHXD/Backtick/blob/v0.0.2/lib/collab/extension.ts) together. Select the implementation explicitly, restart and verify an edit survives disconnect, reconnect and a full restart before rolling out.
+Review the [server startup](https://github.com/DDDASHXD/Backtick/blob/v0.0.3/server/collab-listen.ts) and [client binding](https://github.com/DDDASHXD/Backtick/blob/v0.0.3/lib/collab/extension.ts) together. Select the implementation explicitly, restart and verify an edit survives disconnect, reconnect and a full restart before rolling out.

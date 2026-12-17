@@ -5,10 +5,12 @@
   "scripts": {
     "build": "backtick-plugin",
     "typecheck": "tsc --noEmit",
-    "test": "npm run typecheck && npm run build && node --test test.mjs"
+    "test": "npm run typecheck && npm run build && npm run example:document && node --test test.mjs",
+    "watch": "backtick-plugin --watch",
+    "example:document": "cd examples/document && backtick-plugin"
   },
   "devDependencies": {
-    "@backticknotes/plugin-sdk": "1.1.0",
+    "@backticknotes/plugin-sdk": "https://github.com/DDDASHXD/backtick-plugin-sdk/releases/download/v1.2.0/backticknotes-plugin-sdk-1.2.0.tgz",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "fflate": "^0.8.4",
@@ -17,8 +19,5 @@
   "dependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
-  },
-  "overrides": {
-    "esbuild": "0.28.2"
   }
 }

@@ -29,4 +29,6 @@ Native clients can subscribe with `api.editor.subscribeNoteActions`. Register th
 
 ## Persist changes
 
-Review the [store](https://github.com/DDDASHXD/Backtick/blob/v0.0.2/lib/server/store.ts) and [queries](https://github.com/DDDASHXD/Backtick/blob/v0.0.2/lib/server/queries.ts). For example, `core.store.patchNoteFor(user, id, patch)` expects the current revision. Inspect the returned success flag and handle conflicts. Direct database writes can leave collaboration state and revisions inconsistent. A shell transform changes presentation only.
+Review the [store](https://github.com/DDDASHXD/Backtick/blob/v0.0.3/lib/server/store.ts) and [queries](https://github.com/DDDASHXD/Backtick/blob/v0.0.3/lib/server/queries.ts). For example, `core.store.patchNoteFor(user, id, patch)` expects the current revision. Inspect the returned success flag and handle conflicts. Direct database writes can leave collaboration state and revisions inconsistent. A shell transform changes presentation only.
+
+For typed records, follow the [document guide](documents.md). The editor and title can be registered per type, and live room data is available alongside the Markdown buffer.

@@ -4,6 +4,7 @@ Start with the behavior you want to own. A package can combine any of these entr
 
 | Goal | Start here | Source |
 | --- | --- | --- |
+| Define a document type with its own data, editor and renderer | [Documents](documents.md) | Client and server |
 | Add a screen inside Backtick | [Views](views.md) | `src/main.tsx` |
 | Change live UI, compose the original components or replace the shell | [Native client](client.md) | `src/client.tsx` or `.ts` |
 | Run Node code, use host modules, handle requests or serve a site | [Native server](server.md) | `src/server.ts` or `.tsx` |
@@ -21,4 +22,4 @@ Start with the behavior you want to own. A package can combine any of these entr
 3. Pick the right API. Import `app` in views and custom settings. The default exports of client and server bundles receive an API object. Node jobs receive a separate input object. These contexts have different lifetimes.
 4. Review [limits and trust](limits.md), then [test and publish](packaging-and-publishing.md).
 
-The [SDK source](https://github.com/DDDASHXD/backtick-plugin-sdk/tree/v1.1.0) defines the TypeScript surface. For native modules, check the [matching Backtick source](https://github.com/DDDASHXD/Backtick/tree/v0.0.2/lib) for return shapes, required permissions and side effects. Keep these versions in your compatibility matrix.
+The [SDK source](https://github.com/DDDASHXD/backtick-plugin-sdk/tree/v1.2.0) defines the TypeScript surface. For native modules, check the [matching Backtick source](https://github.com/DDDASHXD/Backtick/tree/v0.0.3/lib) for return shapes, required permissions and side effects. Keep these versions in your compatibility matrix.

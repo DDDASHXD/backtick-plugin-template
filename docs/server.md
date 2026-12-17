@@ -28,11 +28,11 @@ Handlers receive a third argument named `core`. The modules run in the current r
 
 | Module | Use |
 | --- | --- |
-| [store](https://github.com/DDDASHXD/Backtick/blob/v0.0.2/lib/server/store.ts) | Application writes, revisions and validation |
-| [queries](https://github.com/DDDASHXD/Backtick/blob/v0.0.2/lib/server/queries.ts) | Shell, membership and document reads |
-| [permissions](https://github.com/DDDASHXD/Backtick/blob/v0.0.2/lib/permissions.ts) | Access decisions for the supplied identities and records |
-| [session](https://github.com/DDDASHXD/Backtick/blob/v0.0.2/lib/server/session.ts) and [auth](https://github.com/DDDASHXD/Backtick/blob/v0.0.2/lib/server/request-user.ts) | Session and request identity |
-| [database](https://github.com/DDDASHXD/Backtick/blob/v0.0.2/lib/db.ts) and ObjectId | Collection access and identifier conversion |
+| [store](https://github.com/DDDASHXD/Backtick/blob/v0.0.3/lib/server/store.ts) | Application writes, revisions and validation |
+| [queries](https://github.com/DDDASHXD/Backtick/blob/v0.0.3/lib/server/queries.ts) | Shell, membership and document reads |
+| [permissions](https://github.com/DDDASHXD/Backtick/blob/v0.0.3/lib/permissions.ts) | Access decisions for the supplied identities and records |
+| [session](https://github.com/DDDASHXD/Backtick/blob/v0.0.3/lib/server/session.ts) and [auth](https://github.com/DDDASHXD/Backtick/blob/v0.0.3/lib/server/request-user.ts) | Session and request identity |
+| [database](https://github.com/DDDASHXD/Backtick/blob/v0.0.3/lib/db.ts) and ObjectId | Collection access and identifier conversion |
 
 The SDK preserves portable parameter types. Some internal signatures use any. Check the actual result shape and handle rejected operations. Raw writes bypass application invariants. Data access is your responsibility.
 
@@ -53,3 +53,18 @@ api.publicRoute((request, _user, core) => {
 A mount owns its path and all descendants, including built-in pages. It matches complete path segments. Use letters, digits, underscores, hyphens and tildes in prefixes. The longest prefix wins, then the lexicographically smallest extension ID. A missing handler gives a 404. There is no fallthrough. Root mounts can take over almost the entire application. Framework resources, setup, health, extension administration APIs and recovery remain reserved. Disable a broken mount through [recovery](install-and-run.md).
 
 Both route types support GET, HEAD, POST, PUT, PATCH, DELETE and OPTIONS. Return Web Responses, including redirects, streams and custom content types. These handlers do not expose a WebSocket upgrade callback.
+
+## Composable document hooks
+
+Register `api.onDocument(stage, handler)` during server activation. Each handler receives the previous result and context with id, workspaceId, type and actor. Actor is null for anonymous reads. Return the next value or undefined to keep the current value. The host awaits handlers in registration order. Unloading removes them.
+
+| Stage | Value | Timing |
+| --- | --- | --- |
+| resolve | NoteDocument | After the provider resolves an authorized full read. Only title, content and documentData overrides are applied. |
+| patch | Editable fields | After revision and write checks, before validation and the type codec. Context includes the current note. Throw to reject the patch. |
+| search | NoteRecord | For each readable match. Context includes query. The host takes the returned title. |
+| public | React output | After the type renderer. Context includes note and surface. |
+
+These hooks also apply to built-in Markdown through these paths. Live CRDT updates do not pass through the HTTP patch hook. For durable search text, use the [provider search callback](documents.md). For external network effects use a queue and idempotent handlers.
+
+The SDK derives the callable signatures and return values of core.store, core.queries and client mutations from Backtick’s TypeScript sources. Host implementation types such as database and image handles have portable structural declarations. Narrow discriminated results before accessing success fields.

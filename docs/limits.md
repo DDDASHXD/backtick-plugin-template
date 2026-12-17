@@ -1,6 +1,6 @@
 # Limits and trust
 
-Backtick 0.0.2 runs trusted code. A client can access the page and act with the user’s session. A server entry can access environment variables, storage, network and other workspaces. Review dependencies, generated bundles, public routes and the exact ZIP hash. Use a disposable instance for evaluation.
+Backtick 0.0.3 runs trusted code. A client can access the page and act with the user’s session. A server entry can access environment variables, storage, network and other workspaces. Review dependencies, generated bundles, public routes and the exact ZIP hash. Use a disposable instance for evaluation.
 
 ## Which limits apply?
 
@@ -23,3 +23,5 @@ These constraints apply to specific helpers. The [native client](client.md) can 
 ## Before enabling
 
 Back up the database, uploads, plugin archives, configuration and secrets. Confirm a tested restore procedure. Review unauthenticated paths separately. Activation scopes and shadow DOM are not security boundaries. Disconnecting the catalog does not disable arbitrary network access. See [recovery](install-and-run.md).
+
+Document providers use MongoDB’s document size limit across payload, serialized text, search projection, metadata and shared state. Keep large binary values outside the document. The opt-in local loader has the same archive size checks as installed packages.

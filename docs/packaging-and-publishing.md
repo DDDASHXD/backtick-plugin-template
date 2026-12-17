@@ -12,11 +12,11 @@ unzip -p plugin.zip manifest.json
 shasum -a 256 plugin.zip
 ```
 
-The starter test reads the ZIP, checks view assets and executes the packaged command and endpoint against small fixtures. Adjust [test.mjs](../test.mjs) when changing the entries. Also test real installation, activation, shutdown, upgrades and recovery. Include two workspaces and a non-admin account for access checks.
+The test script builds the starter and document example. The starter test reads the ZIP, checks view assets and executes the packaged command and endpoint against small fixtures. Adjust [test.mjs](../test.mjs) when changing the entries. Also test real installation, activation, shutdown, upgrades and recovery. Include two workspaces and a non-admin account for access checks.
 
 ## What ships
 
-The SDK CLI bundles enabled src entries with esbuild. It prefers a .ts file when both .ts and .tsx exist. The view and custom settings use browser bundles. Client and server entries use CommonJS. Client React and its JSX runtime come from Backtick. Server dependencies must work in the deployed Node environment.
+The SDK CLI bundles enabled src entries with esbuild. It prefers a .ts file when both .ts and .tsx exist. The view and custom settings use browser bundles. Client and server entries use CommonJS. Native clients share React, its JSX runtime and Yjs with Backtick. Server dependencies must work in the deployed Node environment.
 
 CSS imports emit main.css, settings.css or client.css. Server CSS is rejected. Imported SVG, PNG, JPG, WebP, GIF and WOFF fonts can be embedded as data URLs. WASM imports yield bytes. The CLI includes the parsed manifest, enabled bundles, optional background.js, README.md and LICENSE. Inspect the ZIP for secrets and unexpected content. Keep within [package limits](limits.md).
 
