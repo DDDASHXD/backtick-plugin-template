@@ -6,6 +6,7 @@ Start with the behavior you want to own. A package can combine any of these entr
 | --- | --- | --- |
 | Define a document type with its own data, editor and renderer | [Documents](documents.md) | Client and server |
 | Add a screen inside Backtick | [Views](views.md) | `src/main.tsx` |
+| Design a plugin that fits Backtick | [Design guide](../DESIGN.md) | All UI surfaces |
 | Use Backtick’s own controls, dialogs and menus | [Host UI](host-ui.md) | Native client |
 | Change live UI, compose the original components or replace the shell | [Native client](client.md) | `src/client.tsx` or `.ts` |
 | Run Node code, use host modules, handle requests or serve a site | [Native server](server.md) | `src/server.ts` or `.tsx` |
