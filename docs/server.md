@@ -68,3 +68,5 @@ Register `api.onDocument(stage, handler)` during server activation. Each handler
 These hooks also apply to built-in Markdown through these paths. Live CRDT updates do not pass through the HTTP patch hook. For durable search text, use the [provider search callback](documents.md). For external network effects use a queue and idempotent handlers.
 
 The SDK derives the callable signatures and return values of core.store, core.queries and client mutations from Backtick’s TypeScript sources. Host implementation types such as database and image handles have portable structural declarations. Narrow discriminated results before accessing success fields.
+
+See [document readers and notification delivery](documents.md#readers-and-notifications) for native background jobs that target specific accounts.

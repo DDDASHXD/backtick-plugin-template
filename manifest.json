@@ -2,7 +2,7 @@
   "apiVersion": 3,
   "id": "template.hello",
   "name": "Hello",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "author": "Your name",
   "description": "A workspace view, a command and an authenticated endpoint for exploring Backtick extensions.",
   "license": "MIT",

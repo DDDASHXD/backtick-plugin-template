@@ -46,3 +46,45 @@ useEffect(() => {
 The default provider exposes the same Y.Doc and awareness as the live Markdown editor, or a dedicated room on a typed document page. Check room.canWrite before writing. Use room.awareness for transient presence and keep its existing user field intact. The SDK CLI uses the host’s Yjs module for native clients. Avoid bundling another copy.
 
 The room persists CRDT state separately. It does not automatically infer your canonical payload. Save a snapshot through the revisioned patch API when search, publishing, export or Git should reflect a change. Decide how to coordinate snapshots between peers. Custom collaboration providers must implement their own integration.
+
+## Readers and notifications
+
+Backtick 0.0.21 and SDK 1.5.0 expose two server methods to native document providers. Both methods work only on live documents whose type belongs to your plugin. These APIs work without an open editor.
+
+- `await api.documentReaders(id)` returns account IDs, names and a `write` flag. This covers workspace permissions, direct shares and inherited folder shares. Disabled accounts and anonymous links do not appear. In a route, verify the caller can access the document before returning any names.
+- `await api.notifyDocument(input)` checks the current revision and the recipient’s access, then uses Backtick’s inbox and Web Push. Choose `"reminder"` or `"mention"` for the topic. Backtick builds the document link and respects device preferences. A true result includes retries of an existing notification. It does not confirm device delivery.
+
+For example, run this inside a server job after reading the current document and checking that the task is still open and due.
+
+```ts
+const readers = await api.documentReaders(note.id)
+for (const reader of readers) {
+  if (task.assignees.length && !task.assignees.includes(reader.id)) continue
+  const accepted = await api.notifyDocument({
+    id: note.id,
+    revision: note.revision,
+    recipient: reader.id,
+    topic: "reminder",
+    key: JSON.stringify([task.id, task.due]),
+    title: task.title,
+    body: note.title,
+  })
+  if (!accepted) break // Reload the document and its access list before retrying.
+}
+```
+
+The host scopes each key to the plugin, document and recipient. Reuse it across retries and replicas. Give a second alert its own key. The plugin owns scheduling, time zones and cancellation. Stop timers on unload. See [server lifecycle](server.md) and [the Reminders plugin](https://github.com/DDDASHXD/backtick-plugin-todo).
+
+## Presence and sharing
+
+In a native document editor, use `api.room(note.id, listener)` and unsubscribe on cleanup. Read peers from the session’s awareness states, excluding the local client. Store temporary selections in your own awareness field. For collaborative text, store Yjs relative positions so the caret moves with edits. Clear the field on blur and detach listeners when the session changes.
+
+```tsx
+const { CollabPresence, ItemSharing } = api.ui
+return <>
+  <CollabPresence local={session.local} peers={peers} />
+  {manageable && <ItemSharing id={note.id} kind="note" />}
+</>
+```
+
+These components require Backtick 0.0.21. Each peer has an ID, name, color and optional avatarUrl. Place ItemSharing in a host dialog for managers. It accepts a note or folder ID. Keep a separate read-only provider renderer for share pages that do not mount an editor.

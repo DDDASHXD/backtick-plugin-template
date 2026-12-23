@@ -58,3 +58,5 @@ See the [export list](https://github.com/DDDASHXD/Backtick/blob/v0.0.6/lib/plugi
 - Backtick supplies component styles and theme variables. Scope your own layout CSS to the plugin. Custom Tailwind classes need to be compiled by your project.
 - Use this module only in native client code, including [document editors](documents.md). Keep imports out of shared modules loaded by server entries or background jobs.
 - [Views](views.md) and [custom settings](settings.md) use separate roots. Keep using `@backticknotes/plugin-sdk/ui` and `@backticknotes/plugin-sdk/ui.css` there. Those controls ship in the ZIP and change when you rebuild.
+
+Native editors can use [CollabPresence and ItemSharing](documents.md#presence-and-sharing) through api.ui in Backtick 0.0.21 and SDK 1.5.0.
